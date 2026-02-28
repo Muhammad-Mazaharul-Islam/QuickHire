@@ -1,0 +1,54 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id          Int           @id @default(autoincrement())
+  title       String
+  company     String
+  location    String
+  category    String
+  description String        @db.Text
+  jobType     String        @default("Full-Time") // Full-Time, Part-Time, Contract
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  applications Application[]
+
+  @@index([category])
+  @@index([location])
+}
+
+model Application {
+  id         Int      @id @default(autoincrement())
+  jobId      Int
+  name       String
+  email      String
+  resumeLink String
+  coverNote  String   @db.Text
+  createdAt  DateTime @default(now())
+  
+  job        Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@index([email])
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("user") // user | admin
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}

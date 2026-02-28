@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #4640DE;
+  --primary-dark: #3730A3;
+  --secondary: #26A4FF;
+  --success: #56CDAD;
+  --warning: #FFB836;
+  --dark: #202430;
+  --gray: #7C8493;
+  --light-gray: #F8F8FD;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-epilogue);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Global transitions ─────────────────────────────────────── */
+a,
+button,
+input,
+select,
+textarea {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Links with underline slide */
+a {
+  position: relative;
+  text-decoration: none;
+}
+
+/* Focus visible ring for accessibility — exclude text inputs */
+:focus-visible:not(input):not(textarea) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Buttons micro-interaction */
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ── Smooth image loading ────────────────────────────────────── */
+img {
+  transition: opacity 0.4s ease, transform 0.3s ease;
+}
+
+/* ── Selection color ─────────────────────────────────────────── */
+::selection {
+  background-color: rgba(70, 64, 222, 0.15);
+  color: var(--primary-dark);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
